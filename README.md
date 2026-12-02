@@ -44,7 +44,7 @@ git clone https://github.com/arthurbalejo/ModemAcustico.git
 cd ModemAcustico
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q        # 83 testes passam; 4 são pulados sem as gravações do código-base
+.venv/bin/python -m pytest -q        # 85 testes passam; 4 são pulados sem as gravações do código-base
 ```
 
 No Windows, troque `.venv/bin/python` por `.venv\Scripts\python`. Os comandos abaixo usam `python`, que é o
@@ -168,11 +168,15 @@ Repete a transmissão N vezes nas mesmas condições e classifica cada execuçã
 python -m modem_py.ensaios uma-maquina -n 20 --condicoes "volume 50%, microfone 50%, sala silenciosa"
 
 # celular -> computador: gere o WAV com `sistema tx` (acima); a cada execução, Enter e play no celular
-python -m modem_py.ensaios celular -n 20 --gravar 10 --condicoes "30 cm, volume do celular 50%, microfone 50%"
+python -m modem_py.ensaios celular -n 20 --condicoes "30 cm, volume do celular 50%, microfone 50%"
 
 # reclassificar WAVs já gravados (reproduz a contagem sem placa de som)
 python -m modem_py.ensaios arquivos evidencias/ensaios_celular_*/execucao_*.wav
 ```
+
+No modo `celular`, aperte Enter, espere aparecer `gravando` e só então dê play. O script localiza o quadro na
+gravação (correlação com o sinal transmitido) e, se a gravação começou depois ou terminou antes do quadro, descarta a
+execução como erro de procedimento e a repete; as descartadas ficam registradas no resumo, fora da contagem.
 
 Cada ensaio gera `evidencias/ensaios_<modo>_<data>/` com o WAV de cada execução, `resumo.md` (tabela),
 `resumo.csv`, `resumo.json` e `resultados.png`.

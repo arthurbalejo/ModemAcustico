@@ -72,8 +72,39 @@ def classificar(rx_info, tinfo, esperados):
     return None, ""
 
 
-def analisar(audio, esperados, rcfg=None):
-    """Audio recebido -> dict com a categoria e os detalhes da execucao."""
+# Pico da correlacao com o sinal transmitido, dividido pela mediana: ~4 em ruido,
+# >= 18 nas gravacoes mais fracas dos ensaios (volume 10%).
+LIMIAR_LOCALIZACAO = 10.0
+
+
+def localizar_quadro(audio, y_tx, fs):
+    """Onde o sinal transmitido esta na gravacao.
+
+    Correlaciona o envelope complexo (banda da portadora) da gravacao com o do
+    sinal transmitido inteiro, permitindo sobreposicao parcial. Devolve
+    (inicio_s, fim_s, significancia); inicio < 0 ou fim > duracao indica que a
+    gravacao comecou depois ou terminou antes do quadro (erro de procedimento).
+    """
+    from scipy.signal import butter, fftconvolve, hilbert, sosfiltfilt
+    sos = butter(4, [1500, 2500], btype="bandpass", fs=fs, output="sos")
+    ya = hilbert(sosfiltfilt(sos, np.asarray(audio, float)))
+    ta = hilbert(np.asarray(y_tx, float))
+    c = np.abs(fftconvolve(ya, np.conj(ta[::-1]), mode="full"))
+    k = int(np.argmax(c))
+    inicio = (k - (len(ta) - 1)) / fs
+    return inicio, inicio + len(ta) / fs, float(c[k] / max(np.median(c), 1e-12))
+
+
+def gravacao_incompleta(e):
+    return bool(e.get("gravacao_incompleta", False))
+
+
+def analisar(audio, esperados, rcfg=None, y_tx=None):
+    """Audio recebido -> dict com a categoria e os detalhes da execucao.
+
+    Com y_tx (sinal transmitido), tambem verifica se a gravacao contem o quadro
+    inteiro; se nao contem, marca gravacao_incompleta (execucao descartada).
+    """
     rcfg = rcfg or RxConfig()
     payload, rx_info = receive_bits(audio, rcfg)
     payload, rx_info = best_frame(rx_info, rcfg.sfd_threshold)
@@ -92,7 +123,16 @@ def analisar(audio, esperados, rcfg=None):
     if rx_info["ok"]:
         snr = decision_snr_db(rx_info["diag"]["samples"], frame_slice(rx_info))
     h = tinfo["cabecalho"]
+    loc = {}
+    if y_tx is not None and len(audio) >= 2:
+        ini, fim, sig = localizar_quadro(audio, y_tx, rcfg.fa)
+        dur = len(audio) / rcfg.fa
+        loc = dict(inicio_quadro_s=round(ini, 2), fim_quadro_s=round(fim, 2),
+                   significancia_localizacao=round(sig, 1),
+                   gravacao_incompleta=bool(sig >= LIMIAR_LOCALIZACAO
+                                            and (ini < 0 or fim > dur)))
     return dict(
+        loc,
         categoria=cat, motivo=motivo,
         pico_sfd=float(rx_info["peak"]), quadro_ok=bool(rx_info["ok"]),
         snr_decisao_db=None if snr is None else round(float(snr), 1),
@@ -162,6 +202,9 @@ def salvar_resumo(d, meta, execucoes):
     for c in CATEGORIAS:
         linhas.append("| %s | %d | %.0f%% |" % (ROTULOS[c], cont[c], pct[c]))
     linhas.append("| **total** | **%d** | |" % n)
+    if meta.get("descartadas"):
+        linhas += ["", "Gravacoes descartadas por nao conterem o quadro inteiro (erro de "
+                   "procedimento, nao entram na contagem): %d." % meta["descartadas"]]
     with open(os.path.join(d, "resumo.md"), "w") as fh:
         fh.write("\n".join(linhas) + "\n")
     plot_resultados(d, meta, execucoes)
@@ -223,7 +266,7 @@ def run_uma_maquina(args):
         y = play_and_record(y_tx, tcfg.fa, 0.5, 1.0, args.device)
         nome = "execucao_%02d.wav" % i
         write_wav(os.path.join(d, nome), y, tcfg.fa)
-        e = analisar(y, esperados, rcfg)
+        e = analisar(y, esperados, rcfg, y_tx)
         e["arquivo"] = nome
         execucoes.append(e)
         imprimir_execucao(i, e)
@@ -240,19 +283,31 @@ def run_celular(args):
     meta = _meta(args, "dois aparelhos (celular toca o WAV, computador grava)", tcfg)
     print("Ensaio celular -> computador: %d execucoes, janela de %.0f s. Condicoes: %s"
           % (args.n, args.gravar, args.condicoes))
-    print("A cada execucao: aperte Enter e de play no celular logo em seguida.")
-    execucoes = []
-    for i in range(1, args.n + 1):
+    print("A cada execucao: aperte Enter, espere aparecer 'gravando' e so entao de play.")
+    print("Se a gravacao nao pegar o quadro inteiro, a execucao e descartada e repetida.")
+    y_tx = transmit_bits(tdm.mux(esperados[0], esperados[1], args.slot), tcfg)
+    execucoes, descartadas = [], []
+    while len(execucoes) < args.n:
+        i = len(execucoes) + 1
         input("Execucao %d/%d: Enter para gravar... " % (i, args.n))
-        print("  gravando %.0f s, de play agora" % args.gravar)
+        print("  gravando %.0f s: de play agora" % args.gravar)
         y = record(args.gravar, rcfg.fa, args.device)
+        e = analisar(y, esperados, rcfg, y_tx)
+        if gravacao_incompleta(e):
+            nome = "descartada_%02d.wav" % (len(descartadas) + 1)
+            write_wav(os.path.join(d, nome), y, rcfg.fa)
+            e["arquivo"] = nome
+            descartadas.append(e)
+            print("  DESCARTADA: o quadro ficou de %.2f a %.2f s, fora da janela de %.0f s "
+                  "(play cedo ou tarde demais). Repita." % (e["inicio_quadro_s"],
+                                                           e["fim_quadro_s"], args.gravar))
+            continue
         nome = "execucao_%02d.wav" % i
         write_wav(os.path.join(d, nome), y, rcfg.fa)
-        e = analisar(y, esperados, rcfg)
         e["arquivo"] = nome
         execucoes.append(e)
         imprimir_execucao(i, e)
-    return _fim(d, meta, execucoes)
+    return _fim(d, meta, execucoes, descartadas)
 
 
 def run_arquivos(args):
@@ -261,19 +316,28 @@ def run_arquivos(args):
     d = _args.out_dir(args.evidencias, "ensaios_arquivos")
     os.makedirs(d, exist_ok=True)
     meta = _meta(args, "reclassificacao de WAVs gravados", tcfg)
-    execucoes = []
-    for i, path in enumerate(args.wavs, 1):
+    y_tx = transmit_bits(tdm.mux(esperados[0], esperados[1], args.slot), tcfg)
+    execucoes, descartadas = [], []
+    for path in args.wavs:
         y, _ = read_wav(path, rcfg.fa)
-        e = analisar(y, esperados, rcfg)
+        e = analisar(y, esperados, rcfg, y_tx)
         e["arquivo"] = path
+        if gravacao_incompleta(e):
+            descartadas.append(e)
+            print("  DESCARTADA (quadro fora da gravacao): %s" % path)
+            continue
         execucoes.append(e)
-        imprimir_execucao(i, e)
-    return _fim(d, meta, execucoes)
+        imprimir_execucao(len(execucoes), e)
+    return _fim(d, meta, execucoes, descartadas)
 
 
-def _fim(d, meta, execucoes):
+def _fim(d, meta, execucoes, descartadas=()):
+    meta = dict(meta, descartadas=len(descartadas), detalhes_descartadas=list(descartadas))
     res = salvar_resumo(d, meta, execucoes)
     print()
+    if descartadas:
+        print("  %d gravacao(oes) descartada(s) por nao conter o quadro inteiro (nao contam)"
+              % len(descartadas))
     for c in CATEGORIAS:
         print("  %-23s %2d de %d (%.0f%%)" % (ROTULOS[c], res["contagem"][c],
                                              res["execucoes"], res["percentual"][c]))
@@ -304,7 +368,7 @@ def main(argv=None):
     c = sub.add_parser("celular", help="grava enquanto outro aparelho toca o WAV")
     comuns(c)
     c.add_argument("-n", type=int, default=20)
-    c.add_argument("--gravar", type=float, default=10.0, help="janela de gravacao (s)")
+    c.add_argument("--gravar", type=float, default=12.0, help="janela de gravacao (s)")
     c.set_defaults(func=run_celular)
 
     a = sub.add_parser("arquivos", help="reclassifica WAVs ja gravados")

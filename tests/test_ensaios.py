@@ -93,3 +93,18 @@ def test_cli_arquivos_gera_resumo(tmp_path):
                                    erro_nao_detectado=0)
     for name in ("resumo.csv", "resumo.md", "resultados.png"):
         assert (d / name).exists()
+
+
+def test_gravacao_cortada_e_descartada():
+    y_tx = transmit_bits(tdm.mux(A, B))
+    inteira = _audio(tdm.mux(A, B))
+    cortada = inteira[: 4000 + len(y_tx) // 2]       # gravacao parou no meio do quadro
+    assert not ensaios.analisar(inteira, [A, B], y_tx=y_tx)["gravacao_incompleta"]
+    e = ensaios.analisar(cortada, [A, B], y_tx=y_tx)
+    assert e["gravacao_incompleta"] and e["fim_quadro_s"] > len(cortada) / 8000
+
+
+def test_ruido_nao_e_tomado_por_quadro_cortado():
+    y_tx = transmit_bits(tdm.mux(A, B))
+    ruido = np.random.default_rng(2).normal(0, 0.1, 40000)
+    assert not ensaios.analisar(ruido, [A, B], y_tx=y_tx)["gravacao_incompleta"]
