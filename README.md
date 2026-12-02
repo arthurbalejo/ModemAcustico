@@ -1,7 +1,7 @@
 # Modem acústico com CRC-8, Hamming (7,4) e TDM
 
 UFSM00050 Comunicação de Dados, turma 10_312, 2026/2. Prof. Carlos Henrique Barriquello.
-Equipe: Arthur Balejo, Claus Braccini e Renato Ramos.
+Equipe: Arthur Balejo (202121423), Claus Lorenzo Braccini da Silva (202020817) e Renato Ramos (2023510230).
 
 Modem acústico BPSK (100 bit/s, portadora de 2 kHz, amostragem de 8 kHz) portado para Python a partir do
 código-base `modem_acustico.zip` (MATLAB/Octave). Sobre o enlace foram acrescentados detecção de erros (CRC-8),
