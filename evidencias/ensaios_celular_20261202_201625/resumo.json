@@ -1,0 +1,651 @@
+{
+  "cenario": "ensaios_celular",
+  "data": "2026-12-02 20:16:25",
+  "montagem": "dois aparelhos (celular toca o WAV, computador grava)",
+  "fluxo_a": "'OLA'",
+  "fluxo_b": "'MUNDO'",
+  "slot": 7,
+  "tx_config": {
+    "rb": 100,
+    "fp": 2000,
+    "fa": 8000
+  },
+  "descartadas": 0,
+  "detalhes_descartadas": [],
+  "condicoes": "iPhone 14 tocando o WAV no Safari, volume de midia 1 de 16 niveis; notebook apoiado diretamente sobre a mesa (fora do suporte), fixo; iPhone de ponta-cabeca sobre a mesa com o alto-falante logo abaixo da barra de espaco, a cerca de 30 cm em linha reta (medido com regua, na diagonal) do microfone do notebook (borda superior da tela, junto a webcam); posicoes fixas durante todo o ensaio; captura 30% (pactl), Acer Nitro AN515-51 (Ubuntu); janela de gravacao de 12 s; ambiente silencioso",
+  "execucoes": 20,
+  "contagem": {
+    "recuperados": 20,
+    "rejeitado_crc": 0,
+    "quadro_perdido": 0,
+    "erro_nao_detectado": 0
+  },
+  "percentual": {
+    "recuperados": 100.0,
+    "rejeitado_crc": 0.0,
+    "quadro_perdido": 0.0,
+    "erro_nao_detectado": 0.0
+  },
+  "detalhes": [
+    {
+      "inicio_quadro_s": 2.37,
+      "fim_quadro_s": 5.73,
+      "significancia_localizacao": 320.8,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 15.5,
+      "pico_gravado": 0.059,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_01.wav"
+    },
+    {
+      "inicio_quadro_s": 4.32,
+      "fim_quadro_s": 7.68,
+      "significancia_localizacao": 308.8,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.3,
+      "pico_gravado": 0.029,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_02.wav"
+    },
+    {
+      "inicio_quadro_s": 3.62,
+      "fim_quadro_s": 6.98,
+      "significancia_localizacao": 310.8,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 15.9,
+      "pico_gravado": 0.033,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_03.wav"
+    },
+    {
+      "inicio_quadro_s": 3.54,
+      "fim_quadro_s": 6.9,
+      "significancia_localizacao": 294.6,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 14.6,
+      "pico_gravado": 0.032,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_04.wav"
+    },
+    {
+      "inicio_quadro_s": 3.41,
+      "fim_quadro_s": 6.77,
+      "significancia_localizacao": 386.2,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.0,
+      "pico_gravado": 0.037,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_05.wav"
+    },
+    {
+      "inicio_quadro_s": 3.17,
+      "fim_quadro_s": 6.53,
+      "significancia_localizacao": 341.6,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 14.2,
+      "pico_gravado": 0.038,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_06.wav"
+    },
+    {
+      "inicio_quadro_s": 3.49,
+      "fim_quadro_s": 6.85,
+      "significancia_localizacao": 347.2,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.7,
+      "pico_gravado": 0.029,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_07.wav"
+    },
+    {
+      "inicio_quadro_s": 3.31,
+      "fim_quadro_s": 6.67,
+      "significancia_localizacao": 364.0,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.3,
+      "pico_gravado": 0.03,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_08.wav"
+    },
+    {
+      "inicio_quadro_s": 3.75,
+      "fim_quadro_s": 7.11,
+      "significancia_localizacao": 348.9,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 17.1,
+      "pico_gravado": 0.03,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_09.wav"
+    },
+    {
+      "inicio_quadro_s": 3.34,
+      "fim_quadro_s": 6.7,
+      "significancia_localizacao": 354.9,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 17.2,
+      "pico_gravado": 0.034,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_10.wav"
+    },
+    {
+      "inicio_quadro_s": 3.72,
+      "fim_quadro_s": 7.08,
+      "significancia_localizacao": 213.6,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 13.1,
+      "pico_gravado": 0.041,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_11.wav"
+    },
+    {
+      "inicio_quadro_s": 4.11,
+      "fim_quadro_s": 7.47,
+      "significancia_localizacao": 371.9,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 14.1,
+      "pico_gravado": 0.03,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_12.wav"
+    },
+    {
+      "inicio_quadro_s": 3.54,
+      "fim_quadro_s": 6.9,
+      "significancia_localizacao": 316.8,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.3,
+      "pico_gravado": 0.03,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_13.wav"
+    },
+    {
+      "inicio_quadro_s": 5.55,
+      "fim_quadro_s": 8.91,
+      "significancia_localizacao": 306.2,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.8,
+      "pico_gravado": 0.03,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_14.wav"
+    },
+    {
+      "inicio_quadro_s": 3.68,
+      "fim_quadro_s": 7.04,
+      "significancia_localizacao": 402.6,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 14.4,
+      "pico_gravado": 0.033,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_15.wav"
+    },
+    {
+      "inicio_quadro_s": 3.24,
+      "fim_quadro_s": 6.6,
+      "significancia_localizacao": 398.2,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.0,
+      "pico_gravado": 0.023,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_16.wav"
+    },
+    {
+      "inicio_quadro_s": 5.32,
+      "fim_quadro_s": 8.68,
+      "significancia_localizacao": 380.8,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 17.4,
+      "pico_gravado": 0.026,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_17.wav"
+    },
+    {
+      "inicio_quadro_s": 3.38,
+      "fim_quadro_s": 6.74,
+      "significancia_localizacao": 344.1,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 17.7,
+      "pico_gravado": 0.031,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_18.wav"
+    },
+    {
+      "inicio_quadro_s": 4.93,
+      "fim_quadro_s": 8.29,
+      "significancia_localizacao": 359.9,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": -32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 18.6,
+      "pico_gravado": 0.025,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_19.wav"
+    },
+    {
+      "inicio_quadro_s": 3.29,
+      "fim_quadro_s": 6.65,
+      "significancia_localizacao": 304.3,
+      "gravacao_incompleta": false,
+      "categoria": "recuperados",
+      "motivo": "CRCs ok, fluxos iguais aos enviados",
+      "pico_sfd": 32.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 16.5,
+      "pico_gravado": 0.027,
+      "cabecalho_ok": true,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "OLA"
+        },
+        {
+          "nome": "B",
+          "crc_ok": true,
+          "correcoes": 0,
+          "erros": 0,
+          "texto": "MUNDO"
+        }
+      ],
+      "arquivo": "execucao_20.wav"
+    }
+  ]
+}
