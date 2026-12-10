@@ -1,0 +1,21 @@
+execucao,arquivo,categoria,motivo,pico_sfd,snr_decisao_db,pico_gravado,cabecalho_ok,correcoes_cabecalho,A_crc_ok,A_correcoes,A_erros,A_texto,B_crc_ok,B_correcoes,B_erros,B_texto
+1,execucao_01.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,15.5,0.059,True,0,True,0,0,OLA,True,0,0,MUNDO
+2,execucao_02.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,16.3,0.029,True,0,True,0,0,OLA,True,0,0,MUNDO
+3,execucao_03.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,15.9,0.033,True,0,True,0,0,OLA,True,0,0,MUNDO
+4,execucao_04.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,14.6,0.032,True,0,True,0,0,OLA,True,0,0,MUNDO
+5,execucao_05.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,16.0,0.037,True,0,True,0,0,OLA,True,0,0,MUNDO
+6,execucao_06.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,14.2,0.038,True,0,True,0,0,OLA,True,0,0,MUNDO
+7,execucao_07.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,16.7,0.029,True,0,True,0,0,OLA,True,0,0,MUNDO
+8,execucao_08.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,16.3,0.03,True,0,True,0,0,OLA,True,0,0,MUNDO
+9,execucao_09.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,17.1,0.03,True,0,True,0,0,OLA,True,0,0,MUNDO
+10,execucao_10.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,17.2,0.034,True,0,True,0,0,OLA,True,0,0,MUNDO
+11,execucao_11.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,13.1,0.041,True,0,True,0,0,OLA,True,0,0,MUNDO
+12,execucao_12.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,14.1,0.03,True,0,True,0,0,OLA,True,0,0,MUNDO
+13,execucao_13.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,16.3,0.03,True,0,True,0,0,OLA,True,0,0,MUNDO
+14,execucao_14.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,16.8,0.03,True,0,True,0,0,OLA,True,0,0,MUNDO
+15,execucao_15.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,14.4,0.033,True,0,True,0,0,OLA,True,0,0,MUNDO
+16,execucao_16.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,16.0,0.023,True,0,True,0,0,OLA,True,0,0,MUNDO
+17,execucao_17.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,17.4,0.026,True,0,True,0,0,OLA,True,0,0,MUNDO
+18,execucao_18.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,17.7,0.031,True,0,True,0,0,OLA,True,0,0,MUNDO
+19,execucao_19.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",-32.0,18.6,0.025,True,0,True,0,0,OLA,True,0,0,MUNDO
+20,execucao_20.wav,recuperados,"CRCs ok, fluxos iguais aos enviados",32.0,16.5,0.027,True,0,True,0,0,OLA,True,0,0,MUNDO

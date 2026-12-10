@@ -118,7 +118,37 @@ def test_payload_cortado_e_sinalizado():
 
 
 # ----------------------------------------------------------------------
-# Com modulacao (T14 / T15 do plano de testes, em simulacao)
+# T17: erros so nos slots de um fluxo (o outro nao e afetado)
+# ----------------------------------------------------------------------
+def _palavras_de_a(bits):
+    mapa = tdm.demux(bits)[2]["mapa"]
+    return (np.flatnonzero(mapa == 0) + tdm.HEADER_BITS).reshape(-1, 7)
+
+
+def test_T17_um_erro_por_palavra_so_em_A():
+    a, b = text_to_bits("OLA"), text_to_bits("MUNDO")
+    bits = tdm.mux(a, b)
+    palavras = _palavras_de_a(bits)
+    pos = [int(w[k % 7]) for k, w in enumerate(palavras)]
+    a2, b2, info = tdm.demux(flip_bits(bits, pos))
+    fa, fb = info["fluxos"]
+    assert fa["crc_ok"] and fa["corrigidos"] == len(palavras)
+    assert fb["crc_ok"] and fb["corrigidos"] == 0
+    assert bits_to_text(a2) == "OLA" and bits_to_text(b2) == "MUNDO"
+
+
+def test_T17_dois_erros_numa_palavra_de_A_e_B_intacto():
+    a, b = text_to_bits("OLA"), text_to_bits("MUNDO")
+    bits = tdm.mux(a, b)
+    w = _palavras_de_a(bits)[1]
+    a2, b2, info = tdm.demux(flip_bits(bits, [int(w[0]), int(w[4])]))
+    fa, fb = info["fluxos"]
+    assert not fa["crc_ok"] and a2.tolist() != a.tolist()
+    assert fb["crc_ok"] and bits_to_text(b2) == "MUNDO"
+
+
+# ----------------------------------------------------------------------
+# Com modulacao (T15 do plano de testes, em simulacao)
 # ----------------------------------------------------------------------
 def test_tdm_pelo_enlace_ideal():
     a, b = _streams()

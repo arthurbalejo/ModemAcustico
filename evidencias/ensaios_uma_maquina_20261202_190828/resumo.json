@@ -1,0 +1,569 @@
+{
+  "cenario": "ensaios_uma_maquina",
+  "data": "2026-12-02 19:08:28",
+  "montagem": "uma maquina (alto-falante -> microfone do mesmo computador)",
+  "condicoes": "Acer Nitro AN515-51 (Ubuntu), alto-falante e microfone internos; volume de reproducao 10% e de captura 30% (pactl); ambiente silencioso",
+  "fluxo_a": "'OLA'",
+  "fluxo_b": "'MUNDO'",
+  "slot": 7,
+  "tx_config": {
+    "rb": 100,
+    "fp": 2000,
+    "fa": 8000
+  },
+  "execucoes": 20,
+  "contagem": {
+    "recuperados": 0,
+    "rejeitado_crc": 1,
+    "quadro_perdido": 19,
+    "erro_nao_detectado": 0
+  },
+  "percentual": {
+    "recuperados": 0.0,
+    "rejeitado_crc": 5.0,
+    "quadro_perdido": 95.0,
+    "erro_nao_detectado": 0.0
+  },
+  "detalhes": [
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 26/32 abaixo do limiar",
+      "pico_sfd": 26.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 1.056,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_01.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 24/32 abaixo do limiar",
+      "pico_sfd": 24.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.096,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_02.wav"
+    },
+    {
+      "categoria": "rejeitado_crc",
+      "motivo": "CRC falhou: cabecalho",
+      "pico_sfd": 30.0,
+      "quadro_ok": true,
+      "snr_decisao_db": 3.9,
+      "pico_gravado": 0.101,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 6,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_03.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 26/32 abaixo do limiar",
+      "pico_sfd": 26.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.084,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_04.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 28/32 abaixo do limiar",
+      "pico_sfd": 28.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.088,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_05.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 18/32 abaixo do limiar",
+      "pico_sfd": 18.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.371,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_06.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 16/32 abaixo do limiar",
+      "pico_sfd": -16.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.327,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_07.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 18/32 abaixo do limiar",
+      "pico_sfd": 18.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.872,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_08.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 22/32 abaixo do limiar",
+      "pico_sfd": 22.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.869,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_09.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 24/32 abaixo do limiar",
+      "pico_sfd": 24.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.095,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_10.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 26/32 abaixo do limiar",
+      "pico_sfd": 26.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.108,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_11.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 26/32 abaixo do limiar",
+      "pico_sfd": 26.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.078,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_12.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 24/32 abaixo do limiar",
+      "pico_sfd": 24.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.17,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_13.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 16/32 abaixo do limiar",
+      "pico_sfd": -16.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.294,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_14.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 20/32 abaixo do limiar",
+      "pico_sfd": 20.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.086,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_15.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 22/32 abaixo do limiar",
+      "pico_sfd": 22.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.107,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_16.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 20/32 abaixo do limiar",
+      "pico_sfd": 20.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.095,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_17.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 26/32 abaixo do limiar",
+      "pico_sfd": 26.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.096,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_18.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 22/32 abaixo do limiar",
+      "pico_sfd": 22.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.285,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_19.wav"
+    },
+    {
+      "categoria": "quadro_perdido",
+      "motivo": "SFD 24/32 abaixo do limiar",
+      "pico_sfd": 24.0,
+      "quadro_ok": false,
+      "snr_decisao_db": null,
+      "pico_gravado": 0.089,
+      "cabecalho_ok": false,
+      "correcoes_cabecalho": 0,
+      "fluxos": [
+        {
+          "nome": "A",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 24,
+          "texto": null
+        },
+        {
+          "nome": "B",
+          "crc_ok": false,
+          "correcoes": 0,
+          "erros": 40,
+          "texto": null
+        }
+      ],
+      "arquivo": "execucao_20.wav"
+    }
+  ]
+}
